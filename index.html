@@ -602,15 +602,24 @@
         </div>
       </div>
 
-      <!-- Analytics Dashboard -->
-      <div class="project-card reveal reveal-delay-2">
-        <div class="project-thumb" style="background:linear-gradient(135deg,#0a0a05,#1a1a08);">📊</div>
+      <!-- Notes Repo -->
+      <div class="project-card reveal reveal-delay-2" onclick="window.open('https://notesrepo-mauve.vercel.app/','_blank')">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#03130d,#0a2a1c);">
+          <span style="position:relative;z-index:1;font-size:3.5rem;">📚</span>
+          <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 60% 60%, rgba(34,197,94,0.22), transparent 70%);"></div>
+        </div>
         <div class="project-info">
-          <h3>Analytics Dashboard</h3>
-          <p>Data visualization dashboard with live charts, filters, and export — built for internal business use.</p>
-          <div class="project-tags"><span>React</span><span>D3.js</span><span>PostgreSQL</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem;">
+            <h3 style="margin:0;">Notes Repo</h3>
+            <span class="live-badge">Live</span>
+          </div>
+          <p>Student notes-sharing platform with Supabase-backed auth and storage, AI-powered auto-tagging, summaries and content moderation for uploaded PDFs.</p>
+          <div class="project-tags">
+            <span>Next.js</span><span>Supabase</span><span>Tailwind</span><span>Gemini AI</span>
+          </div>
           <div class="project-links">
-            <span style="font-size:0.75rem; color:var(--gray); border:1px solid #2a2a2a; padding:0.3rem 0.9rem; border-radius:50px;">Coming Soon</span>
+            <a href="https://github.com/vamsichowdhari5540-create/Notes-Repo" target="_blank" class="project-link-btn" onclick="event.stopPropagation()">GitHub →</a>
+            <a href="https://notesrepo-mauve.vercel.app/" target="_blank" class="project-link-btn" onclick="event.stopPropagation()" style="background:rgba(34,197,94,0.15);border-color:rgba(34,197,94,0.5);color:#22c55e;">Live Demo →</a>
           </div>
         </div>
       </div>

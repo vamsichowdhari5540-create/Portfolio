@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Venkata Vamsi — Full Stack Developer</title>
+  <script>
+    // Show the intro splash only on the first visit in a browser session,
+    // and never to people who asked their system to reduce motion.
+    try {
+      if (sessionStorage.getItem('introSeen') ||
+          matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('no-intro');
+      }
+      sessionStorage.setItem('introSeen', '1');
+    } catch (e) {}
+  </script>
   <meta name="description" content="Portfolio of Venkata Vamsi, a full stack developer from Andhra Pradesh, India, building clean, functional web experiences. Open to freelance work." />
   <meta name="theme-color" content="#0a0a0a" />
 
@@ -83,6 +94,15 @@
       z-index: 1000;
       transition: transform 0.9s cubic-bezier(0.77,0,0.18,1), opacity 0.5s ease;
     }
+    .no-intro #intro { display: none; }
+    /* Without the intro, play the hero entrance immediately instead of
+       waiting for a curtain that never appears. */
+    .no-intro .hero-video-wrap, .no-intro .hero-tag { animation-delay: 0.1s; }
+    .no-intro .hero-hi { animation-delay: 0.3s; }
+    .no-intro .hero-title { animation-delay: 0.4s; }
+    .no-intro .hero-desc { animation-delay: 0.6s; }
+    .no-intro .hero-btns { animation-delay: 0.8s; }
+    .no-intro .scroll-hint { animation-delay: 1.3s; }
     #intro.hide {
       transform: translateY(-100%);
       opacity: 0;
@@ -717,12 +737,11 @@
     video.preload = 'metadata';
     video.load();
 
-    // Intro splash auto-advances after 5 seconds — no click or key needed.
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        intro.classList.add('hide');
-      }, 5000);
-    });
+    // Intro splash lifts 1 second after the page's HTML is ready. It used to
+    // wait for every file (fonts, scripts, video details) to load and then
+    // 5 more seconds, which kept visitors staring at a red screen.
+    // The hero's entrance animations (1.8s–3s delays) play as it lifts.
+    setTimeout(() => intro.classList.add('hide'), 1000);
 
     video.addEventListener('ended', () => {
       playIcon.textContent = '▶';

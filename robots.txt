@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://inspiring-snickerdoodle-481992.netlify.app/sitemap.xml
